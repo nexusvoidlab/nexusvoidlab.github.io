@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdulwehab Jemal | Architectural Drafting</title>
+<style>
+:root{--bg:#05060d;--ink:#eef2ff;--soft:#98a2c3;--accent:#4df3ff;--two:#9b6bff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.7;color:var(--ink);background:radial-gradient(circle at 80% 0,#1c1147,transparent 45%),radial-gradient(circle at 0 60%,#062c3d,transparent 40%),var(--bg)}
+nav{position:sticky;top:0;z-index:2;background:rgba(5,6,13,.7);backdrop-filter:blur(12px);display:flex;flex-wrap:wrap;gap:24px;justify-content:center;padding:14px;border-bottom:1px solid #ffffff14}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--accent)}
+section,header{max-width:1000px;margin:auto;padding:70px 20px}
+header{text-align:center;padding-top:40px}
+canvas{width:100%;height:420px;display:block}
+h1{font-size:clamp(2.3rem,8vw,4.4rem);line-height:1.15;background:linear-gradient(90deg,var(--accent),var(--two));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin-bottom:24px;color:var(--accent)}
+header p{color:var(--soft);margin:12px 0 28px}
+.btn{display:inline-block;border:0;border-radius:40px;background:linear-gradient(90deg,var(--accent),var(--two));color:#05060d;font:600 1rem inherit;padding:12px 30px;text-decoration:none;cursor:pointer}
+.btn:hover{box-shadow:0 0 28px var(--two)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{border:1px solid #ffffff1f;border-radius:18px;padding:20px;background:#ffffff0a;backdrop-filter:blur(8px);transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 10px 40px #4df3ff22}
+svg{width:100%;height:auto;stroke:var(--accent);fill:none;stroke-width:2;margin-bottom:12px}
+form{display:grid;gap:12px;max-width:500px;margin-bottom:24px}
+input,textarea{background:#ffffff0d;border:1px solid #ffffff26;border-radius:10px;padding:12px;color:var(--ink);font:inherit}
+footer{text-align:center;color:var(--soft);padding:30px}
+.js section{opacity:0;transform:translateY(40px);transition:.8s}
+.js section.show{opacity:1;transform:none}
+#hero{height:260vh}
+#stage{position:sticky;top:56px;height:calc(100vh - 56px);height:calc(100svh - 56px);overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#stage header{position:absolute;left:0;right:0;bottom:0;padding:20px}
+#stage h1{font-size:clamp(1.6rem,6vw,3.6rem);letter-spacing:.08em}
+#stage p{margin:4px 0}
+#studio canvas{width:100%;height:auto;aspect-ratio:4/3;border:1px solid #ffffff26;border-radius:14px;background:#ffffff08}
+#plan{touch-action:none;cursor:crosshair}
+#studio p{margin:12px 0}
+</style>
+</head>
+<body>
+<nav><a href="#studio">Studio</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+
+<div id="hero"><div id="stage">
+  <canvas id="c" role="img" aria-label="City of towers spelling ABDULWEHAB JEMAL"></canvas>
+  <header><h1>ABDULWEHAB JEMAL</h1><p>Architectural drafting student. Scroll to see my city.</p></header>
+</div></div>
+
+<section id="studio">
+  <h2>Draw it. Watch it rise.</h2>
+  <p>Drag on the plan to draw walls. Drag from a wall to erase.</p>
+  <div class="grid">
+    <canvas id="plan" aria-label="Floor plan grid"></canvas>
+    <canvas id="model" aria-label="3D model of your plan"></canvas>
+  </div>
+  <p><button class="btn" id="demo">Sample house</button> <button class="btn" id="clear">Clear</button></p>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>I chose drafting because every building begins as a few lines on paper. I am learning that a good drawing takes patience, and that one missing measurement can change everything. Next, I want to sharpen my technical drawing, CAD and 3D modelling, and gain experience on real projects.</p>
+</section>
+
+<section id="skills">
+  <h2>What I'm Learning</h2>
+  <div class="grid">
+    <div class="card"><h3>Technical Drawing</h3><p>Accurate lines, scale and dimensions.</p></div>
+    <div class="card"><h3>Architectural Plans</h3><p>Floor plans, elevations and sections.</p></div>
+    <div class="card"><h3>CAD and 3D</h3><p>Skills I am working to build next.</p></div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>My Work</h2>
+  <!-- To use your own drawing: replace a whole <svg>...</svg> with <img src="plan.jpg" alt="Floor plan" style="width:100%"> -->
+  <div class="grid">
+    <div class="card"><svg viewBox="0 0 200 130"><path d="M10 10H190V120H10Z M90 10V75 M90 100V120 M90 65H190"/></svg><h3>Floor Plan</h3><p>Sample sketch. Add your drawing.</p></div>
+    <div class="card"><svg viewBox="0 0 200 130"><path d="M20 120V55L100 12L180 55V120Z M85 120V80H115V120 M40 70H65V92H40Z M135 70H160V92H135Z"/></svg><h3>Elevation</h3><p>Sample sketch. Add your drawing.</p></div>
+    <div class="card"><svg viewBox="0 0 200 130"><path d="M40 45L110 20L170 45L100 72Z M40 45V95L100 122V72 M100 122L170 95V45"/></svg><h3>3D View</h3><p>Sample sketch. Add your drawing.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <form id="f">
+    <input name="name" placeholder="Your name" required>
+    <input name="email" type="email" placeholder="Your email" required>
+    <textarea name="message" rows="4" placeholder="Your message" required></textarea>
+    <button class="btn">Send message</button>
+    <p id="s" role="status"></p>
+  </form>
+  <a class="btn" href="https://github.com/alpha11004453">GitHub</a>
+</section>
+
+<footer>&copy; 2026 Abdulwehab Jemal</footer>
+<script>
+// Paste your Formspree form ID between the quotes to receive messages
+const FORM_ID="";
+const f=document.getElementById("f"),s=document.getElementById("s");
+f.onsubmit=async e=>{e.preventDefault();
+ if(!FORM_ID){s.textContent="The form is not connected yet, so nothing was sent.";return}
+ s.textContent="Sending...";
+ try{const r=await fetch("https://formspree.io/f/"+FORM_ID,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
+  if(!r.ok)throw 0;f.reset();s.textContent="Message sent. Thank you!"}
+ catch{s.textContent="Could not send. Please try again."}};
+
+document.body.classList.add("js");
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.1});
+document.querySelectorAll("section").forEach(x=>io.observe(x));
+
+const c=document.getElementById("c"),g=c.getContext("2d"),hero=document.getElementById("hero");
+const F={A:"01110 10001 10001 11111 10001 10001 10001",B:"11110 10001 10001 11110 10001 10001 11110",D:"11110 10001 10001 10001 10001 10001 11110",U:"10001 10001 10001 10001 10001 10001 01110",L:"10000 10000 10000 10000 10000 10000 11111",W:"10001 10001 10001 10101 10101 11011 10001",E:"11111 10000 10000 11110 10000 10000 11111",H:"10001 10001 10001 11111 10001 10001 10001",J:"00111 00010 00010 00010 00010 10010 01100",M:"10001 11011 10101 10101 10001 10001 10001"};
+const towers=[];
+["ABDULWEHAB","JEMAL"].forEach((word,line)=>[...word].forEach((ch,i)=>F[ch].split(" ").forEach((row,r)=>[...row].forEach((bit,col)=>{
+ if(bit=="1")towers.push({x:i*6+col-(word.length*6-2)/2,z:line*10+r-8,h:2+Math.random()*7,d:Math.random()*.6})}))));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let start;
+function draw(t){
+ start??=t;
+ const r=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;
+ if(c.width!==W*r||c.height!==H*r){c.width=W*r;c.height=H*r}
+ g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
+ let p=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight-innerHeight)));
+ p=p*p*(3-2*p);
+ const yaw=(1-p)*(.6+(still?0:Math.sin(t/4000)*.25)),tilt=.35+p*(Math.PI/2-.35);
+ const C=Math.cos(yaw),S=Math.sin(yaw),St=Math.sin(tilt),Ct=Math.cos(tilt),k=W/(64+(1-p)*4);
+ const P=(x,y,z)=>[W/2+(x*C-z*S)*k,H*.42+((x*S+z*C)*St-y*Ct)*k];
+ const face=(pts,col)=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=col;g.fill()};
+ towers.sort((a,b)=>(a.x*S+a.z*C)-(b.x*S+b.z*C));
+ towers.forEach(b=>{
+  const rise=still?1:Math.min(1,Math.max(0,(t-start)/1400-b.d));
+  const y=b.h*rise*(1-p*.6)+.1,hue=188+(b.x+30)*1.5;
+  const q=[[b.x,b.z],[b.x+.88,b.z],[b.x+.88,b.z+.88],[b.x,b.z+.88]];
+  [[2,3,28],[1,2,19],[3,0,19],[0,1,14]].forEach(([i,j,L])=>{
+   const nx=q[j][1]-q[i][1],nz=q[i][0]-q[j][0];
+   if(nx*S+nz*C<=0.01)return;
+   const at=(u,v)=>P(q[i][0]+(q[j][0]-q[i][0])*u,y*v,q[i][1]+(q[j][1]-q[i][1])*u);
+   face([at(0,0),at(1,0),at(1,1),at(0,1)],`hsl(${hue},60%,${L}%)`);
+   for(let v=.6;v<y-.3;v+=1)face([at(.25,v/y),at(.75,v/y),at(.75,(v+.35)/y),at(.25,(v+.35)/y)],"#ffdc94b0");
+  });
+  face(q.map(m=>P(m[0],y,m[1])),`hsl(${hue},95%,${48+p*18}%)`);
+ });
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+<script>
+(()=>{
+const N=16,M=12,plan=document.getElementById("plan"),model=document.getElementById("model");
+let walls=new Set(),paint=null;
+const sample=()=>{walls=new Set();for(let x=2;x<14;x++)for(let y=2;y<10;y++)if(x==2||x==13||y==2||y==9||x==8)walls.add(x+","+y);
+ ["6,9","7,9","8,5","8,6","4,2","5,2","10,2","11,2"].forEach(k=>walls.delete(k))};
+sample();
+const fit=c=>{const r=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*r)){c.width=W*r;c.height=H*r}const g=c.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);return[g,W,H]};
+const cell=e=>{const b=plan.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*N),y=Math.floor((e.clientY-b.top)/b.height*M);return x>=0&&y>=0&&x<N&&y<M?x+","+y:null};
+const apply=k=>k&&(paint?walls.add(k):walls.delete(k));
+plan.onpointerdown=e=>{plan.setPointerCapture(e.pointerId);const k=cell(e);paint=!walls.has(k);apply(k)};
+plan.onpointermove=e=>paint!==null&&apply(cell(e));
+plan.onpointerup=plan.onpointercancel=()=>paint=null;
+document.getElementById("demo").onclick=sample;
+document.getElementById("clear").onclick=()=>walls.clear();
+function loop(t){
+ let[g,W,H]=fit(plan);const s=W/N;
+ g.strokeStyle="#4df3ff22";for(let x=0;x<N;x++)for(let y=0;y<M;y++){g.strokeRect(x*s,y*s,s,s);if(walls.has(x+","+y)){g.fillStyle="#4df3ff";g.fillRect(x*s+1,y*s+1,s-2,s-2)}}
+ [g,W,H]=fit(model);
+ const a=t/6000,C=Math.cos(a),S=Math.sin(a),k=Math.min(W,H*1.33)/21;
+ const P=(x,y,z)=>[W/2+(x*C-z*S)*k,H*.56+((x*S+z*C)*.62-y*.8)*k];
+ const face=(p,c)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fillStyle=c;g.fill()};
+ const q=(x,z,w,d)=>[[x,z],[x+w,z],[x+w,z+d],[x,z+d]];
+ face(q(-8,-6,16,12).map(p=>P(p[0],0,p[1])),"#141a36");
+ [...walls].map(k=>k.split(",").map(Number)).map(([x,y])=>[x-8,y-6]).sort((m,n)=>(m[0]*S+m[1]*C)-(n[0]*S+n[1]*C)).forEach(([x,z])=>{
+  const p=q(x,z,1,1);
+  p.forEach((m,i)=>{const n=p[(i+1)%4],nx=n[1]-m[1],nz=m[0]-n[0];if(nx*S+nz*C<=.01)return;
+   face([P(m[0],0,m[1]),P(n[0],0,n[1]),P(n[0],2.5,n[1]),P(m[0],2.5,m[1])],i%2?"#3a3f8f":"#26306a")});
+  face(p.map(m=>P(m[0],2.5,m[1])),"#9b6bff");
+ });
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
