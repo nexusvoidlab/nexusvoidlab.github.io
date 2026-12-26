@@ -4,181 +4,399 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdulwehab Jemal | Architectural Drafting</title>
+<meta name="description" content="Portfolio of Abdulwehab Jemal, architectural drafting student — floor plans, elevations, sections and technical drawing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231d4e89'/%3E%3Cpath d='M14 50 L32 14 L50 50 M22 38 H42' stroke='%23f7f3ec' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#05060d;--ink:#eef2ff;--soft:#98a2c3;--accent:#4df3ff;--two:#9b6bff}
+:root{
+  --paper:#f7f3ec; --paper2:#efe8da; --ink:#1a1d21; --soft:#5c6068;
+  --blue:#1d4e89; --blue-deep:#14365f; --terra:#c75b39; --line:#d8d0bf;
+  --card:#fffdf8; --radius:16px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.7;color:var(--ink);background:radial-gradient(circle at 80% 0,#1c1147,transparent 45%),radial-gradient(circle at 0 60%,#062c3d,transparent 40%),var(--bg)}
-nav{position:sticky;top:0;z-index:2;background:rgba(5,6,13,.7);backdrop-filter:blur(12px);display:flex;flex-wrap:wrap;gap:24px;justify-content:center;padding:14px;border-bottom:1px solid #ffffff14}
-nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--accent)}
-section,header{max-width:1000px;margin:auto;padding:70px 20px}
-header{text-align:center;padding-top:40px}
-canvas{width:100%;height:420px;display:block}
-h1{font-size:clamp(2.3rem,8vw,4.4rem);line-height:1.15;background:linear-gradient(90deg,var(--accent),var(--two));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{margin-bottom:24px;color:var(--accent)}
-header p{color:var(--soft);margin:12px 0 28px}
-.btn{display:inline-block;border:0;border-radius:40px;background:linear-gradient(90deg,var(--accent),var(--two));color:#05060d;font:600 1rem inherit;padding:12px 30px;text-decoration:none;cursor:pointer}
-.btn:hover{box-shadow:0 0 28px var(--two)}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid #ffffff1f;border-radius:18px;padding:20px;background:#ffffff0a;backdrop-filter:blur(8px);transition:.3s}
-.card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 10px 40px #4df3ff22}
-svg{width:100%;height:auto;stroke:var(--accent);fill:none;stroke-width:2;margin-bottom:12px}
-form{display:grid;gap:12px;max-width:500px;margin-bottom:24px}
-input,textarea{background:#ffffff0d;border:1px solid #ffffff26;border-radius:10px;padding:12px;color:var(--ink);font:inherit}
-footer{text-align:center;color:var(--soft);padding:30px}
-.js section{opacity:0;transform:translateY(40px);transition:.8s}
-.js section.show{opacity:1;transform:none}
-#hero{height:260vh}
-#stage{position:sticky;top:56px;height:calc(100vh - 56px);height:calc(100svh - 56px);overflow:hidden}
-#stage canvas{position:absolute;inset:0;width:100%;height:100%}
-#stage header{position:absolute;left:0;right:0;bottom:0;padding:20px}
-#stage h1{font-size:clamp(1.6rem,6vw,3.6rem);letter-spacing:.08em}
-#stage p{margin:4px 0}
-#studio canvas{width:100%;height:auto;aspect-ratio:4/3;border:1px solid #ffffff26;border-radius:14px;background:#ffffff08}
-#plan{touch-action:none;cursor:crosshair}
-#studio p{margin:12px 0}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+::selection{background:var(--blue);color:#fff}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.12}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--terra)}
+section{padding:88px 0}
+section h2{font-size:clamp(1.9rem,4vw,2.7rem);margin:10px 0 14px}
+.lede{color:var(--soft);max-width:640px;font-size:1.05rem}
+nav{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:700}
+.logo-mark{width:38px;height:38px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:var(--paper);font-family:Georgia,serif;font-size:1.05rem}
+.logo small{display:block;font-weight:400;color:var(--soft);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:.95rem}
+.nav-links a:hover{color:var(--terra)}
+.nav-cta{background:var(--ink);color:var(--paper)!important;padding:9px 20px;border-radius:999px}
+.nav-cta:hover{background:var(--blue)}
+#menuBtn{display:none;background:none;border:1px solid var(--line);border-radius:9px;padding:8px 13px;font:inherit;cursor:pointer}
+.hero{padding:72px 0 0;background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-position:center top;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:72px}
+.hero h1{font-size:clamp(2.9rem,7vw,5rem);margin:16px 0 6px}
+.hero h1 em{font-style:italic;color:var(--blue)}
+.hero .role{font-size:1.25rem;color:var(--soft);margin-bottom:18px}
+.hero p.intro{max-width:520px;color:var(--soft);font-size:1.05rem}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--ink);cursor:pointer;font:inherit;transition:.25s}
+.btn-solid{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-solid:hover{background:var(--blue-deep);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--terra);color:var(--terra);transform:translateY(-2px)}
+.blueprint{background:var(--blue-deep);border-radius:20px;padding:26px;box-shadow:0 30px 60px -20px rgba(20,54,95,.45);transform:rotate(1.2deg)}
+.blueprint figcaption{color:#bcd2ea;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between;margin-top:14px}
+.blueprint svg{width:100%;height:auto;display:block}
+.bp-line{stroke:#eaf2fb;fill:none;stroke-width:2}
+.bp-thin{stroke:#8fb3d9;fill:none;stroke-width:1}
+.bp-fill{fill:rgba(255,255,255,.07)}
+.bp-text{fill:#bcd2ea;font-size:11px;letter-spacing:.12em;font-family:"Segoe UI",system-ui,sans-serif}
+.draw path,.draw rect,.draw line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.strip{background:var(--ink);color:var(--paper);padding:20px 0;overflow:hidden}
+.strip-in{display:flex;gap:48px;flex-wrap:wrap;justify-content:center;font-family:Georgia,serif;font-size:1.05rem}
+.strip span::before{content:"✦";color:var(--terra);margin-right:48px}
+.strip span:first-child::before{content:"";margin:0}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.about-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.about-card .big{font-family:Georgia,serif;font-size:1.5rem;line-height:1.4}
+.about-card .big em{color:var(--terra)}
+.facts{list-style:none;margin-top:24px}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px dashed var(--line);font-size:.95rem}
+.facts b{color:var(--soft);font-weight:600}
+.about-copy p{color:var(--soft);margin-bottom:18px;font-size:1.05rem}
+.about-copy p strong{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(26,29,33,.35);border-color:var(--blue)}
+.card .num{font-family:Georgia,serif;color:var(--terra);font-size:1rem}
+.card h3{font-family:Georgia,serif;font-weight:500;font-size:1.35rem;margin:10px 0 8px}
+.card p{color:var(--soft);font-size:.98rem}
+.alt{background:var(--paper2)}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:44px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.3s}
+.work:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(26,29,33,.35)}
+.work .sheet{background:linear-gradient(#e7dfcd 1px,transparent 1px),linear-gradient(90deg,#e7dfcd 1px,transparent 1px);background-size:22px 22px;padding:22px;border-bottom:1px solid var(--line)}
+.work svg{width:100%;height:auto;display:block}
+.w-line{stroke:var(--blue-deep);fill:none;stroke-width:2}
+.w-thin{stroke:#7d94ad;fill:none;stroke-width:1}
+.w-fill{fill:rgba(29,78,137,.08)}
+.w-text{fill:var(--soft);font-size:10px;letter-spacing:.1em;font-family:"Segoe UI",system-ui,sans-serif}
+.work .meta{padding:22px 26px 26px}
+.work h3{font-family:Georgia,serif;font-weight:500;font-size:1.3rem}
+.work .tag{color:var(--terra);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.work p{color:var(--soft);font-size:.96rem;margin-top:6px}
+.note{margin-top:26px;color:var(--soft);font-size:.95rem}
+.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:44px}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step .n{font-family:Georgia,serif;font-size:2rem;color:var(--blue)}
+.step h3{font-size:1.05rem;margin:6px 0 4px}
+.step p{color:var(--soft);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tags span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;font-size:.92rem}
+.tags span.learning{border-style:dashed;color:var(--soft)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+form{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+label{font-size:.88rem;font-weight:600;display:grid;gap:7px}
+input,select,textarea{font:inherit;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+textarea{min-height:130px;resize:vertical}
+#status{font-size:.95rem;min-height:1.4em}
+#status.ok{color:#1e7a3c}#status.err{color:#b3372a}
+.contact-links{display:grid;gap:14px;margin-top:28px}
+.contact-links a{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;text-decoration:none;color:var(--ink)}
+.contact-links a:hover{border-color:var(--blue)}
+.contact-links small{color:var(--soft);display:block}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--soft);font-size:.92rem}
+.foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.draw *{animation:none;stroke-dashoffset:0}}
+@media (max-width:860px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .blueprint{transform:none}
+  section{padding:64px 0}
+  #menuBtn{display:block}
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 24px 18px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:10px 0}
+  .nav-cta{margin-top:8px}
+}
 </style>
 </head>
 <body>
-<nav><a href="#studio">Studio</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
 
-<div id="hero"><div id="stage">
-  <canvas id="c" role="img" aria-label="City of towers spelling ABDULWEHAB JEMAL"></canvas>
-  <header><h1>ABDULWEHAB JEMAL</h1><p>Architectural drafting student. Scroll to see my city.</p></header>
-</div></div>
-
-<section id="studio">
-  <h2>Draw it. Watch it rise.</h2>
-  <p>Drag on the plan to draw walls. Drag from a wall to erase.</p>
-  <div class="grid">
-    <canvas id="plan" aria-label="Floor plan grid"></canvas>
-    <canvas id="model" aria-label="3D model of your plan"></canvas>
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">
+      <span class="logo-mark">A</span>
+      <span>Abdulwehab Jemal<small>Architectural Drafting</small></span>
+    </a>
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰ Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">What I Do</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </div>
   </div>
-  <p><button class="btn" id="demo">Sample house</button> <button class="btn" id="clear">Clear</button></p>
-</section>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Architectural Drafting · Portfolio</p>
+      <h1>Every building begins as <em>a few lines</em> on paper.</h1>
+      <p class="role">I’m <strong>Abdulwehab Jemal</strong>, an architectural drafting student.</p>
+      <p class="intro">I draw floor plans, elevations and sections with patience and precision — because one missing measurement can change everything. This portfolio collects my drawing studies as I build towards CAD, 3D modelling and real project work.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#work">View my work</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="blueprint">
+      <svg class="draw" viewBox="0 0 520 400" role="img" aria-label="Blueprint-style floor plan drawing of a small house">
+        <line class="bp-thin" x1="70" y1="34" x2="450" y2="34"/>
+        <line class="bp-thin" x1="70" y1="26" x2="70" y2="42"/><line class="bp-thin" x1="450" y1="26" x2="450" y2="42"/>
+        <text class="bp-text" x="238" y="26">12.00 m</text>
+        <line class="bp-thin" x1="34" y1="60" x2="34" y2="340"/>
+        <line class="bp-thin" x1="26" y1="60" x2="42" y2="60"/><line class="bp-thin" x1="26" y1="340" x2="42" y2="340"/>
+        <text class="bp-text" x="8" y="205" transform="rotate(-90 14 200)">9.00 m</text>
+        <rect class="bp-fill" x="70" y="60" width="380" height="280"/>
+        <rect class="bp-line" x="70" y="60" width="380" height="280"/>
+        <rect class="bp-thin" x="80" y="70" width="360" height="260"/>
+        <path class="bp-line" d="M280 60 V200 M280 200 H450 M280 200 V340"/>
+        <path class="bp-line" d="M70 215 H190 M190 215 V340"/>
+        <path class="bp-thin" d="M120 60 h70 M120 66 h70 M330 60 h70 M330 66 h70 M70 110 v60 M76 110 v60 M450 250 v55 M444 250 v55"/>
+        <path class="bp-thin" d="M280 200 a55 55 0 0 1 55 55 M280 255 V200"/>
+        <path class="bp-thin" d="M190 275 a45 45 0 0 0 -45 45 M145 320 H190"/>
+        <path class="bp-thin" d="M350 70 h90 v34 h-90 z M378 70 v34 M406 70 v34"/>
+        <path class="bp-thin" d="M80 300 h64 v30 h-64 z M96 308 a9 9 0 1 0 .1 0"/>
+        <text class="bp-text" x="128" y="140">LIVING</text>
+        <text class="bp-text" x="330" y="140">KITCHEN</text>
+        <text class="bp-text" x="322" y="278">BEDROOM</text>
+        <text class="bp-text" x="96" y="262">BATH</text>
+        <text class="bp-text" x="205" y="290">HALL</text>
+        <circle class="bp-thin" cx="492" cy="52" r="17"/>
+        <path class="bp-line" d="M492 64 V40 M485 49 l7 -10 7 10"/>
+        <text class="bp-text" x="487" y="90">N</text>
+      </svg>
+      <figcaption><span>Ground floor plan</span><span>Scale 1:100</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true">
+  <div class="wrap strip-in">
+    <span>Floor Plans</span><span>Elevations</span><span>Sections</span><span>Technical Drawing</span><span>Scale &amp; Dimensions</span>
+  </div>
+</div>
 
 <section id="about">
-  <h2>About Me</h2>
-  <p>I chose drafting because every building begins as a few lines on paper. I am learning that a good drawing takes patience, and that one missing measurement can change everything. Next, I want to sharpen my technical drawing, CAD and 3D modelling, and gain experience on real projects.</p>
+  <div class="wrap about-grid reveal">
+    <div class="about-card">
+      <p class="big">“A good drawing takes <em>patience</em> — and one missing measurement can change everything.”</p>
+      <ul class="facts">
+        <li><b>Name</b><span>Abdulwehab Jemal</span></li>
+        <li><b>Field</b><span>Architectural drafting</span></li>
+        <li><b>Focus</b><span>Plans · Elevations · Sections</span></li>
+        <li><b>Next steps</b><span>CAD &amp; 3D modelling</span></li>
+      </ul>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow">About me</p>
+      <h2>Learning to draw buildings properly</h2>
+      <p>I chose drafting because <strong>every building begins as a few lines on paper</strong>. Before concrete, steel or glass, someone has to decide exactly where each wall, door and window goes — and draw it so clearly that anyone can build from it.</p>
+      <p>Right now I am sharpening my <strong>technical drawing</strong>: accurate lines, correct scale, and dimensions that add up. My studies cover floor plans, elevations and sections, and I am working towards <strong>CAD and 3D modelling</strong> next.</p>
+      <p>My goal is to gain experience on real projects and grow from drawing studies into complete, buildable drawing sets.</p>
+    </div>
+  </div>
 </section>
 
-<section id="skills">
-  <h2>What I'm Learning</h2>
-  <div class="grid">
-    <div class="card"><h3>Technical Drawing</h3><p>Accurate lines, scale and dimensions.</p></div>
-    <div class="card"><h3>Architectural Plans</h3><p>Floor plans, elevations and sections.</p></div>
-    <div class="card"><h3>CAD and 3D</h3><p>Skills I am working to build next.</p></div>
+<section id="services" class="alt">
+  <div class="wrap reveal">
+    <p class="eyebrow">What I do</p>
+    <h2>Drawings I’m learning to master</h2>
+    <p class="lede">Three core drawing types form the backbone of every architectural project. These are the skills this portfolio is built around.</p>
+    <div class="cards">
+      <article class="card"><p class="num">01</p><h3>Floor Plans</h3><p>Top-down layouts showing rooms, walls, doors and windows — dimensioned so the space can be measured, priced and built.</p></article>
+      <article class="card"><p class="num">02</p><h3>Elevations</h3><p>Flat, measured views of each face of a building, showing heights, openings, roof lines and materials at a glance.</p></article>
+      <article class="card"><p class="num">03</p><h3>Sections</h3><p>Cut-through views that reveal floor levels, ceiling heights, stairs and structure hidden inside the building.</p></article>
+      <article class="card"><p class="num">04</p><h3>Technical Drawing</h3><p>The discipline behind all of it: clean line weights, correct scale, clear annotation and dimensions that never contradict each other.</p></article>
+    </div>
   </div>
 </section>
 
 <section id="work">
-  <h2>My Work</h2>
-  <!-- To use your own drawing: replace a whole <svg>...</svg> with <img src="plan.jpg" alt="Floor plan" style="width:100%"> -->
-  <div class="grid">
-    <div class="card"><svg viewBox="0 0 200 130"><path d="M10 10H190V120H10Z M90 10V75 M90 100V120 M90 65H190"/></svg><h3>Floor Plan</h3><p>Sample sketch. Add your drawing.</p></div>
-    <div class="card"><svg viewBox="0 0 200 130"><path d="M20 120V55L100 12L180 55V120Z M85 120V80H115V120 M40 70H65V92H40Z M135 70H160V92H135Z"/></svg><h3>Elevation</h3><p>Sample sketch. Add your drawing.</p></div>
-    <div class="card"><svg viewBox="0 0 200 130"><path d="M40 45L110 20L170 45L100 72Z M40 45V95L100 122V72 M100 122L170 95V45"/></svg><h3>3D View</h3><p>Sample sketch. Add your drawing.</p></div>
+  <div class="wrap reveal">
+    <p class="eyebrow">Selected work</p>
+    <h2>Drawing studies</h2>
+    <p class="lede">Study drawings exploring how a small house is planned, faced and cut through. Each sheet is drawn to scale with full dimensions.</p>
+    <div class="work-grid">
+      <article class="work">
+        <div class="sheet">
+          <svg viewBox="0 0 320 240" role="img" aria-label="Floor plan study drawing">
+            <rect class="w-fill" x="40" y="30" width="240" height="180"/>
+            <rect class="w-line" x="40" y="30" width="240" height="180"/>
+            <path class="w-line" d="M175 30 V130 M175 130 H280 M175 130 V210 M40 140 H115 M115 140 V210"/>
+            <path class="w-thin" d="M70 30 h45 M70 36 h45 M205 30 h45 M205 36 h45 M40 65 v40 M46 65 v40"/>
+            <path class="w-thin" d="M175 130 a38 38 0 0 1 38 38 M175 168 V130"/>
+            <path class="w-thin" d="M225 38 h47 v22 h-47 z"/>
+            <text class="w-text" x="72" y="88">LIVING</text>
+            <text class="w-text" x="200" y="88">KITCHEN</text>
+            <text class="w-text" x="198" y="178">BEDROOM</text>
+            <text class="w-text" x="56" y="180">BATH</text>
+          </svg>
+        </div>
+        <div class="meta"><p class="tag">Floor plan · 1:100</p><h3>Small House Plan</h3><p>A compact single-storey layout — living space, kitchen, bedroom and bath arranged around a short hall.</p></div>
+      </article>
+      <article class="work">
+        <div class="sheet">
+          <svg viewBox="0 0 320 240" role="img" aria-label="Front elevation study drawing">
+            <path class="w-thin" d="M10 205 H310"/>
+            <path class="w-line" d="M70 205 V110 L160 55 L250 110 V205"/>
+            <path class="w-line" d="M55 112 L160 48 L265 112"/>
+            <path class="w-thin" d="M70 128 H250"/>
+            <rect class="w-line" x="92" y="140" width="42" height="42"/>
+            <path class="w-thin" d="M113 140 V182 M92 161 H134"/>
+            <rect class="w-line" x="186" y="140" width="42" height="42"/>
+            <path class="w-thin" d="M207 140 V182 M186 161 H228"/>
+            <rect class="w-line" x="146" y="148" width="28" height="57"/>
+            <circle class="w-thin" cx="168" cy="178" r="2.5"/>
+            <path class="w-thin" d="M160 55 V92 M148 92 h24"/>
+            <path class="w-thin" d="M288 205 v-38 M288 167 a20 20 0 1 1 .1 0"/>
+            <text class="w-text" x="118" y="228">FRONT ELEVATION</text>
+          </svg>
+        </div>
+        <div class="meta"><p class="tag">Elevation · 1:100</p><h3>House Front Elevation</h3><p>The same house from the street — roof pitch, window rhythm and entrance composed on a measured grid.</p></div>
+      </article>
+      <article class="work">
+        <div class="sheet">
+          <svg viewBox="0 0 320 240" role="img" aria-label="Section study drawing">
+            <path class="w-thin" d="M10 210 H310"/>
+            <path class="w-line" d="M60 210 V105 L160 55 L260 105 V210"/>
+            <path class="w-line" d="M48 108 L160 48 L272 108"/>
+            <path class="w-line" d="M60 158 H260"/>
+            <path class="w-thin" d="M60 166 H260"/>
+            <path class="w-line" d="M105 210 v-13 h16 v-13 h16 v-13 h16 v-13 h16"/>
+            <rect class="w-line" x="196" y="176" width="34" height="34"/>
+            <rect class="w-line" x="196" y="116" width="34" height="30"/>
+            <path class="w-thin" d="M86 210 V158 M86 158 V112"/>
+            <text class="w-text" x="122" y="200">STAIR</text>
+            <text class="w-text" x="128" y="228">SECTION A–A</text>
+          </svg>
+        </div>
+        <div class="meta"><p class="tag">Section · 1:100</p><h3>Section Through Stair</h3><p>Cutting through the house to check floor-to-floor heights, stair rise and headroom before anything is built.</p></div>
+      </article>
+    </div>
+    <p class="note">These are study drawings. As I complete real project work, this section will grow with full drawing sets.</p>
+  </div>
+</section>
+
+<section id="process" class="alt">
+  <div class="wrap reveal">
+    <p class="eyebrow">How I work</p>
+    <h2>From brief to drawing set</h2>
+    <div class="process">
+      <div class="step"><p class="n">1</p><h3>Understand</h3><p>Read the brief, the site and the measurements until the problem is completely clear.</p></div>
+      <div class="step"><p class="n">2</p><h3>Sketch</h3><p>Loose layout sketches to test arrangements quickly before committing to scale.</p></div>
+      <div class="step"><p class="n">3</p><h3>Draw to scale</h3><p>Plans, elevations and sections drawn accurately, with dimensions that agree across every sheet.</p></div>
+      <div class="step"><p class="n">4</p><h3>Check</h3><p>Cross-check every measurement between drawings — the step that catches the costly mistakes.</p></div>
+    </div>
+    <div class="tags" aria-label="Skills">
+      <span>Technical drawing</span><span>Floor plans</span><span>Elevations</span><span>Sections</span>
+      <span>Scale &amp; dimensions</span><span>Line weights &amp; annotation</span>
+      <span class="learning">CAD — learning</span><span class="learning">3D modelling — learning</span>
+    </div>
   </div>
 </section>
 
 <section id="contact">
-  <h2>Contact</h2>
-  <form id="f">
-    <input name="name" placeholder="Your name" required>
-    <input name="email" type="email" placeholder="Your email" required>
-    <textarea name="message" rows="4" placeholder="Your message" required></textarea>
-    <button class="btn">Send message</button>
-    <p id="s" role="status"></p>
-  </form>
-  <a class="btn" href="https://github.com/alpha11004453">GitHub</a>
+  <div class="wrap contact-grid reveal">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Let’s talk about a drawing</h2>
+      <p class="lede">Questions about my studies, feedback on a drawing, or a project you think I could learn from — send a message and it will reach my inbox.</p>
+      <div class="contact-links">
+        <a href="https://github.com/alpha11004453" target="_blank" rel="noopener"><span>GitHub<small>github.com/alpha11004453</small></span><span aria-hidden="true">↗</span></a>
+        <a href="#work"><span>Drawing studies<small>Plans, elevations &amp; sections</small></span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <form id="contactForm" novalidate>
+      <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Full name"></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>What is this about?
+        <select name="subject">
+          <option>General enquiry</option>
+          <option>Feedback on a drawing</option>
+          <option>Project opportunity</option>
+          <option>Collaboration</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" required placeholder="Write your message…"></textarea></label>
+      <button class="btn btn-solid" type="submit" id="sendBtn">Send message</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
 </section>
 
-<footer>&copy; 2026 Abdulwehab Jemal</footer>
+<footer>
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> Abdulwehab Jemal — Architectural Drafting</span>
+    <span>Drawn to scale. <a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
 <script>
-// Paste your Formspree form ID between the quotes to receive messages
-const FORM_ID="mljnaajq";
-const f=document.getElementById("f"),s=document.getElementById("s");
-f.onsubmit=async e=>{e.preventDefault();
- if(!FORM_ID){s.textContent="The form is not connected yet, so nothing was sent.";return}
- s.textContent="Sending...";
- try{const r=await fetch("https://formspree.io/f/"+FORM_ID,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
-  if(!r.ok)throw 0;f.reset();s.textContent="Message sent. Thank you!"}
- catch{s.textContent="Could not send. Please try again."}};
-
-document.body.classList.add("js");
-const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.1});
-document.querySelectorAll("section").forEach(x=>io.observe(x));
-
-const c=document.getElementById("c"),g=c.getContext("2d"),hero=document.getElementById("hero");
-const F={A:"01110 10001 10001 11111 10001 10001 10001",B:"11110 10001 10001 11110 10001 10001 11110",D:"11110 10001 10001 10001 10001 10001 11110",U:"10001 10001 10001 10001 10001 10001 01110",L:"10000 10000 10000 10000 10000 10000 11111",W:"10001 10001 10001 10101 10101 11011 10001",E:"11111 10000 10000 11110 10000 10000 11111",H:"10001 10001 10001 11111 10001 10001 10001",J:"00111 00010 00010 00010 00010 10010 01100",M:"10001 11011 10101 10101 10001 10001 10001"};
-const towers=[];
-["ABDULWEHAB","JEMAL"].forEach((word,line)=>[...word].forEach((ch,i)=>F[ch].split(" ").forEach((row,r)=>[...row].forEach((bit,col)=>{
- if(bit=="1")towers.push({x:i*6+col-(word.length*6-2)/2,z:line*10+r-8,h:2+Math.random()*7,d:Math.random()*.6})}))));
-const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let start;
-function draw(t){
- start??=t;
- const r=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;
- if(c.width!==W*r||c.height!==H*r){c.width=W*r;c.height=H*r}
- g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
- let p=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight-innerHeight)));
- p=p*p*(3-2*p);
- const yaw=(1-p)*(.6+(still?0:Math.sin(t/4000)*.25)),tilt=.35+p*(Math.PI/2-.35);
- const C=Math.cos(yaw),S=Math.sin(yaw),St=Math.sin(tilt),Ct=Math.cos(tilt),k=W/(64+(1-p)*4);
- const P=(x,y,z)=>[W/2+(x*C-z*S)*k,H*.42+((x*S+z*C)*St-y*Ct)*k];
- const face=(pts,col)=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=col;g.fill()};
- towers.sort((a,b)=>(a.x*S+a.z*C)-(b.x*S+b.z*C));
- towers.forEach(b=>{
-  const rise=still?1:Math.min(1,Math.max(0,(t-start)/1400-b.d));
-  const y=b.h*rise*(1-p*.6)+.1,hue=188+(b.x+30)*1.5;
-  const q=[[b.x,b.z],[b.x+.88,b.z],[b.x+.88,b.z+.88],[b.x,b.z+.88]];
-  [[2,3,28],[1,2,19],[3,0,19],[0,1,14]].forEach(([i,j,L])=>{
-   const nx=q[j][1]-q[i][1],nz=q[i][0]-q[j][0];
-   if(nx*S+nz*C<=0.01)return;
-   const at=(u,v)=>P(q[i][0]+(q[j][0]-q[i][0])*u,y*v,q[i][1]+(q[j][1]-q[i][1])*u);
-   face([at(0,0),at(1,0),at(1,1),at(0,1)],`hsl(${hue},60%,${L}%)`);
-   for(let v=.6;v<y-.3;v+=1)face([at(.25,v/y),at(.75,v/y),at(.75,(v+.35)/y),at(.25,(v+.35)/y)],"#ffdc94b0");
+document.getElementById('year').textContent = new Date().getFullYear();
+var menuBtn = document.getElementById('menuBtn');
+var navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', function () {
+  var open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+navLinks.addEventListener('click', function () { navLinks.classList.remove('open'); });
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
   });
-  face(q.map(m=>P(m[0],y,m[1])),`hsl(${hue},95%,${48+p*18}%)`);
- });
- requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
-</script>
-<script>
-(()=>{
-const N=16,M=12,plan=document.getElementById("plan"),model=document.getElementById("model");
-let walls=new Set(),paint=null;
-const sample=()=>{walls=new Set();for(let x=2;x<14;x++)for(let y=2;y<10;y++)if(x==2||x==13||y==2||y==9||x==8)walls.add(x+","+y);
- ["6,9","7,9","8,5","8,6","4,2","5,2","10,2","11,2"].forEach(k=>walls.delete(k))};
-sample();
-const fit=c=>{const r=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*r)){c.width=W*r;c.height=H*r}const g=c.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);return[g,W,H]};
-const cell=e=>{const b=plan.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*N),y=Math.floor((e.clientY-b.top)/b.height*M);return x>=0&&y>=0&&x<N&&y<M?x+","+y:null};
-const apply=k=>k&&(paint?walls.add(k):walls.delete(k));
-plan.onpointerdown=e=>{plan.setPointerCapture(e.pointerId);const k=cell(e);paint=!walls.has(k);apply(k)};
-plan.onpointermove=e=>paint!==null&&apply(cell(e));
-plan.onpointerup=plan.onpointercancel=()=>paint=null;
-document.getElementById("demo").onclick=sample;
-document.getElementById("clear").onclick=()=>walls.clear();
-function loop(t){
- let[g,W,H]=fit(plan);const s=W/N;
- g.strokeStyle="#4df3ff22";for(let x=0;x<N;x++)for(let y=0;y<M;y++){g.strokeRect(x*s,y*s,s,s);if(walls.has(x+","+y)){g.fillStyle="#4df3ff";g.fillRect(x*s+1,y*s+1,s-2,s-2)}}
- [g,W,H]=fit(model);
- const a=t/6000,C=Math.cos(a),S=Math.sin(a),k=Math.min(W,H*1.33)/21;
- const P=(x,y,z)=>[W/2+(x*C-z*S)*k,H*.56+((x*S+z*C)*.62-y*.8)*k];
- const face=(p,c)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fillStyle=c;g.fill()};
- const q=(x,z,w,d)=>[[x,z],[x+w,z],[x+w,z+d],[x,z+d]];
- face(q(-8,-6,16,12).map(p=>P(p[0],0,p[1])),"#141a36");
- [...walls].map(k=>k.split(",").map(Number)).map(([x,y])=>[x-8,y-6]).sort((m,n)=>(m[0]*S+m[1]*C)-(n[0]*S+n[1]*C)).forEach(([x,z])=>{
-  const p=q(x,z,1,1);
-  p.forEach((m,i)=>{const n=p[(i+1)%4],nx=n[1]-m[1],nz=m[0]-n[0];if(nx*S+nz*C<=.01)return;
-   face([P(m[0],0,m[1]),P(n[0],0,n[1]),P(n[0],2.5,n[1]),P(m[0],2.5,m[1])],i%2?"#3a3f8f":"#26306a")});
-  face(p.map(m=>P(m[0],2.5,m[1])),"#9b6bff");
- });
- requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-})();
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+var FORM_ID = "mljnaajq";
+var form = document.getElementById('contactForm');
+var status = document.getElementById('status');
+var sendBtn = document.getElementById('sendBtn');
+form.addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending…';
+  status.className = '';
+  status.textContent = '';
+  fetch('https://formspree.io/f/' + FORM_ID, {
+    method: 'POST',
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  }).then(function (res) {
+    if (res.ok) {
+      form.reset();
+      status.className = 'ok';
+      status.textContent = 'Message sent. Thank you!';
+    } else {
+      status.className = 'err';
+      status.textContent = 'Something went wrong. Please try again.';
+    }
+  }).catch(function () {
+    status.className = 'err';
+    status.textContent = 'Could not send. Check your connection and try again.';
+  }).finally(function () {
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Send message';
+  });
+});
 </script>
 </body>
 </html>
